@@ -38,10 +38,8 @@ pip install -r requirements.txt
 ```
 
 ### 4. Configure environment variables
-```
-create a  _.env_  file in path  _RingShop/.env_ 
+create a  _.env_  file in path  _RingShop/.env_  
 copy this and paste it in your .env file:
-```
 ```bash
 SECRET_KEY='your_secret_key'
 ```

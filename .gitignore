@@ -11,3 +11,8 @@ env/
 # -----------------------
 # User-uploaded images
 uploaded_images/
+
+
+# -----------------------
+# Environment variables
+.env

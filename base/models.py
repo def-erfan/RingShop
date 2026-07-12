@@ -8,6 +8,8 @@ class Ring(models.Model):
     sizes = models.JSONField(default=dict, null=True, blank=True) # To have the quantity of each Ring size, e.g. {"7"(str): 5(int)}
     mass = models.JSONField(default=dict, null=True, blank=True) # To have the mass of each Ring size, e.g. {"7"(str): 5(int)}
     
+    is_enable = models.BooleanField() # To enable or disable the product
+    
     # Fields to have more flexible prices
     extra_money = models.PositiveIntegerField(null=True, blank=True) # To be added to (mass * metal price)
     static_price = models.PositiveIntegerField(null=True, blank=True) # A price independent of other factors
@@ -34,7 +36,7 @@ class Ring(models.Model):
     
 class Material(models.Model):
     material = models.CharField(max_length=32)
-    price = 17,649,000 # Will be changed to an API
+    price = 17649000 # Will be changed to an API
     
     def __str__(self):
         return self.material

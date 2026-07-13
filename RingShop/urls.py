@@ -24,8 +24,8 @@ from base.views import RingViewSet, MaterialViewSet
 
 
 router = routers.DefaultRouter()
-router.register(r'materials', MaterialViewSet, basename='materials')
-router.register(r'rings', RingViewSet, basename='rings')
+router.register(r'api/materials', MaterialViewSet, basename='materials')
+router.register(r'api/rings', RingViewSet, basename='rings')
 
 urlpatterns = [
     path('admin/', admin.site.urls),

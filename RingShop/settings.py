@@ -81,11 +81,11 @@ WSGI_APPLICATION = 'RingShop.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'db',
-        'USER': 'postgres',
-        'PASSWORD': 'erfan1400G',
-        'HOST': 'localhost',
-        'PORT': '5432'
+        'NAME': '----',
+        'USER': '----',
+        'PASSWORD': '----',
+        'HOST': '----',
+        'PORT': '----'
     }
 }
 

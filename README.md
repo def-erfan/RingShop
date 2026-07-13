@@ -1,6 +1,7 @@
 # Ring Shop Backend
 
-This project is a Django-based backend for an e-commerce ring shop. It uses PostgreSQL as its database and provides a powerful administration panel for managing products, including creating, viewing, updating, and deleting them. It is designed to be used with a frontend application through the database.
+This project is a Django-based backend for an e-commerce ring shop. It uses PostgreSQL as its database and provides a powerful administration panel for managing products, including creating, viewing, updating, and deleting them.  
+This project also provides a RESTful API built with Django REST Framework, allowing frontend applications to interact with the backend and access shop data.
 
 ## Getting Started
 
@@ -42,8 +43,13 @@ create a  _.env_  file in path  _RingShop/.env_
 copy this and paste it in your .env file:
 ```bash
 SECRET_KEY='your_secret_key'
+DATABASE_NAME='your_database_name'
+DATABASE_USER='your_database_user'
+DATABASE_PASSWORD='your_database_password'
+DATABASE_HOST='your_database_host'
+DATABASE_PORT='your_database_port'
 ```
-then fill it with your secret key
+then fill it with your own variables
 
 ### 5. Apply migrations
 
@@ -65,9 +71,10 @@ Follow the prompts to choose a username, email (optional), and password.
 python manage.py runserver
 ```
 
-### 8. Access the admin panel
+### 8. It's ready to use
 
-Open your browser and go to:
+### Access the admin panel
+Open your browser and paste:
 
 ```
 http://127.0.0.1:8000/admin/
@@ -75,4 +82,21 @@ http://127.0.0.1:8000/admin/
 
 Log in using the superuser credentials you created.
 
-You're ready to manage your products!
+### API Documentation
+
+you can access the API documentation using one of the following URLs:
+
+- **OpenAPI Schema**
+  ```
+  http://127.0.0.1:8000/api/schema/
+  ```
+
+- **Swagger UI**
+  ```
+  http://127.0.0.1:8000/api/schema/swagger-ui/
+  ```
+
+- **ReDoc**
+  ```
+  http://127.0.0.1:8000/api/schema/redoc/
+  ```

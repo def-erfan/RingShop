@@ -37,13 +37,21 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Apply migrations
+### 4. Configure environment variables
+create a  _.env_  file in path  _RingShop/.env_  
+copy this and paste it in your .env file:
+```bash
+SECRET_KEY='your_secret_key'
+```
+then fill it with your secret key
+
+### 5. Apply migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 5. Create an administrator account
+### 6. Create an administrator account
 
 ```bash
 python manage.py createsuperuser
@@ -51,13 +59,13 @@ python manage.py createsuperuser
 
 Follow the prompts to choose a username, email (optional), and password.
 
-### 6. Run the development server
+### 7. Run the development server
 
 ```bash
 python manage.py runserver
 ```
 
-### 7. Access the admin panel
+### 8. Access the admin panel
 
 Open your browser and go to:
 

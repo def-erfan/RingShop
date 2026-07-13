@@ -1,10 +1,14 @@
 from django.shortcuts import render, get_object_or_404
 from rest_framework.response import Response
 from rest_framework import viewsets
+from drf_spectacular.utils import extend_schema
+
 from .serializers import RingSerializer, MaterialSerializer
 from .models import Ring, Material
 
+
 # Create your views here.
+@extend_schema(tags=["Rings"])
 class RingViewSet(viewsets.ViewSet):
     def list(self, request):
         products = Ring.objects.all()
@@ -17,6 +21,7 @@ class RingViewSet(viewsets.ViewSet):
         return Response(serializer.data)
     
     
+@extend_schema(tags=["Materials"])
 class MaterialViewSet(viewsets.ViewSet):
     def list(self, request):
         materials = Material.objects.all()

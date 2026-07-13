@@ -19,16 +19,21 @@ from django.urls import path
 from django.conf.urls.static import static
 from django.conf import settings
 from rest_framework import routers
+from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 from base.views import RingViewSet, MaterialViewSet
 
 
+router = routers.DefaultRouter()
+router.register(r'materials', MaterialViewSet, basename='materials')
+router.register(r'rings', RingViewSet, basename='rings')
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-]
-
-router = routers.DefaultRouter()
-router.register(r'rings', RingViewSet, basename='rings')
-router.register(r'materials', MaterialViewSet, basename='materials')
+    
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/schema/swagger-ui/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
+    ]
 
 urlpatterns += router.urls
 

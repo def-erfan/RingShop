@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     
     'django_json_widget',
     'rest_framework',
+    'drf_spectacular',
     
     'base',
 ]
@@ -81,11 +82,11 @@ WSGI_APPLICATION = 'RingShop.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': '----',
-        'USER': '----',
-        'PASSWORD': '----',
-        'HOST': '----',
-        'PORT': '----'
+        'NAME': config('DATABASE_NAME'),
+        'USER': config('DATABASE_USER'),
+        'PASSWORD': config('DATABASE_PASSWORD'),
+        'HOST': config('DATABASE_HOST'),
+        'PORT': config('DATABASE_PORT')
     }
 }
 
@@ -134,3 +135,22 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # images
 MEDIA_URL = 'media/'
 MEDIA_ROOT = 'uploaded_images'
+
+
+# Django REST Framework (API)
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+# SWAGGER SETTINGS
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'RingShop API',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    
+    "TAGS": [
+        {"name": "Rings"},
+        {"name": "Materials"},
+    ],
+
+}

@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
     
     'base',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -132,9 +133,12 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# images
+# Images
 MEDIA_URL = 'media/'
 MEDIA_ROOT = 'uploaded_images'
+
+# Default user
+AUTH_USER_MODEL = "accounts.User"
 
 
 # Django REST Framework (API)

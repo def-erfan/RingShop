@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     
     'django_json_widget',
     'rest_framework',
+    'rest_framework_simplejwt.token_blacklist',
     'drf_spectacular',
     
     'base',

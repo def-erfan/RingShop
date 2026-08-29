@@ -5,6 +5,7 @@ from django.contrib.auth.hashers import make_password
 
 # Create your models here.
 class User(AbstractUser):
+    username = models.CharField(max_length=32, null=True, blank=True)
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=11, null=True, blank=True)
         
@@ -17,13 +18,15 @@ class User(AbstractUser):
     def save(self, *args, **kwargs):
         if self.password and not self.password.startswith('pbkdf2_sha256$'):
             self.password = make_password(self.password)
-            
+        
+        super().save(*args, **kwargs)
+        
         try:
             if self.cart is None:
                 self.cart = Cart.objects.create(user=self)
         except:
             self.cart = Cart.objects.create(user=self)
-        return super().save(*args, **kwargs)
+        self.cart.save()
     
     
 class Cart(models.Model):
@@ -40,7 +43,7 @@ class Cart(models.Model):
         return super().save(*args, **kwargs)
     
     def __str__(self):
-        return super().__str__()
+        return f"{self.user} cart"
 
 
 

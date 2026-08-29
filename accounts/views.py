@@ -6,6 +6,8 @@ from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError, ExpiredTokenError
 from django.db import IntegrityError
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 from .models import User
 
 # Create your views here.
@@ -46,21 +48,29 @@ class LogoutView(APIView):
 
 class SignUp(APIView):
     def post(self, request):
-        username = request.data.get('username')
+        username: str = request.data.get('username')
         email = request.data.get('email')
         password1 = request.data.get('password1')
         password2 = request.data.get('password2')
         
-        if username is None:
+        try:
+            validate_email(email)
+            
+        except ValidationError:
+            return Response({'detail': 'Enter a valid email address.',
+                             'email': email},
+                            status=status.HTTP_400_BAD_REQUEST)
+        
+        if not username.strip():
             return Response({'detail': 'Username is required'},
                              status=status.HTTP_400_BAD_REQUEST)
         
-        elif email is None:
-            return Response({'detail': 'Email is required'},
-                            status=status.HTTP_400_BAD_REQUEST)
-        
-        elif password1 is None or password2 is None:
+        elif (not password1) or (not password2):
             return Response({'detail': 'Both password fields are required'},
+                            status=status.HTTP_400_BAD_REQUEST)
+            
+        elif (' ' in password1) or (' ' in password2):
+            return Response({'detail': 'Password must not contain white-space'},
                             status=status.HTTP_400_BAD_REQUEST)
         
         elif password1 != password2:
@@ -83,11 +93,9 @@ class SignUp(APIView):
         
         data = {
             'username': username,
-            'email': email,
-            'password1': password1,
-            'password2': password2
+            'email': email
         }
-        return Response(data)
+        return Response(data, status=status.HTTP_201_CREATED)
 
 
 class TestView(APIView):
